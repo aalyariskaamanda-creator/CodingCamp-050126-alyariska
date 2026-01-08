@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="id">
+    <head>
+        <meta charset="UTF-8">
+        <title>To Do List</title>
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                background: #f4f4f4;
+                padding: 40px;
+            }
+
+            .todo-containerc{
+                background: #fff;
+                padding: 20px;
+                max-width: 400px;
+                margin: auto;
+                border-radius: 8px;
+                box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            }
+
+            h2 {
+                text-align: center;
+            }
+
+            input, button {
+                width: 100%;
+                padding: 10px;
+                margin-top: 10px;
+            }
+
+            button {
+                background: #4CAF50;
+                color: white;
+                border: none;
+                cursor: pointer;
+            }
+
+            button:hover {
+                background: #45a049;
+            }
+
+            ul {
+                list-style: none;
+                padding: 0;
+                margin-top: 20px;
+            }
+
+            li {
+                background: #eee;
+                padding: 10px;
+                margin-bottom: 8px;
+                border-radius: 5px;
+            }
+
+            small {
+                color: #555;
+            }
+        </style>
+    </head>
+    <body>
+
+        <div class ="todo-containerc">
+            <h2>To Do List</h2>
+
+            <input type="text" id="task" placeholder="apa yang dikerjakan hari ini">
+
+            <!--pilih tanggal-->
+            <input type="date" id="date">
+            
+            <button onclick="addTodo()">Add</button>
+
+            <ul id="todoList"></ul>
+        </div>
+
+        <script>
+            function addTodo() {
+                const task = document.getElementById("task").value;
+                const date = document.getElementById("date").value;
+
+                if (task === "" || date === "") {
+                    alert("isi tugas dan tanggal dulu ya!");
+                    return;
+                }
+
+                const li = document.createElement("li");
+                li.innerHTML = task + "<br><small>Tanggal: " + date + "</small>";
+
+                document.getElementById("todoList").appendChild(li);
+
+                document.getElementById("task").value = "";
+                document.getElementById("task").value = "";
+            }
+        </script>
+    </body>
+    </html>
